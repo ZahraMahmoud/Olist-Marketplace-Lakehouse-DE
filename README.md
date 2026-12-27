@@ -2,6 +2,10 @@
 
 An end-to-end Data Engineering project built on **Databricks** using the **Olist Brazilian E-Commerce dataset** (9 CSV files). The project implements a **Medallion Architecture (Bronze → Silver → Gold)** with automated data quality gates, incremental loading, CI automation, and a PostgreSQL serving layer connected to **Power BI**.
 
+## 📊 Dataset
+The project uses the **Brazilian E-Commerce Public Dataset by Olist** (9 CSV files).
+- **Source:** [Olist Dataset on Kaggle](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)
+- *Note: Raw CSV files are not stored in this repository due to file size limits.
 ---
 
 ## 📁 Repository Structure
