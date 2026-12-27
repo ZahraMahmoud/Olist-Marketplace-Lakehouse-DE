@@ -1,0 +1,37 @@
+name: Data Engineering CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install flake8 pytest pyspark
+
+      - name: Run flake8 linting
+        run: |
+          flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics --builtins=spark,dbutils --exclude=.git,__pycache__,.venv
+
+      - name: Run pytest
+        run: |
+          if ls tests/test_*.py 1> /dev/null 2>&1; then
+            pytest -v
+          else
+            echo "No test files yet - skipping pytest"
+          fi
